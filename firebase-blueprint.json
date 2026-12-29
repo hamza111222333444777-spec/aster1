@@ -1,0 +1,1123 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private study challenge profile and aggregate progress for a learner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "dailyGoalMinutes": {
+          "type": "number"
+        },
+        "totalMinutes": {
+          "type": "number"
+        },
+        "stars": {
+          "type": "number"
+        },
+        "streakDays": {
+          "type": "number"
+        },
+        "lastStudyDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "preferredLang": {
+          "type": "string",
+          "enum": ["en", "ar"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "dailyGoalMinutes",
+        "totalMinutes",
+        "stars",
+        "streakDays",
+        "lastStudyDate",
+        "preferredLang",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "A study subject with weekly target hours and chapter completion count.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "color": {
+          "type": "string",
+          "enum": ["amber", "sky", "emerald", "rose", "indigo", "slate"]
+        },
+        "targetMinutesPerWeek": {
+          "type": "number"
+        },
+        "completedMinutes": {
+          "type": "number"
+        },
+        "topicsDone": {
+          "type": "number"
+        },
+        "topicsTotal": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "category",
+        "color",
+        "targetMinutesPerWeek",
+        "completedMinutes",
+        "topicsDone",
+        "topicsTotal",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "A completed focus or manual study session tied to a subject.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "goalNote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["pomodoro", "deep", "sprint", "manual"]
+        },
+        "starsEarned": {
+          "type": "number"
+        },
+        "studyDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "subjectId",
+        "subjectName",
+        "goalNote",
+        "durationMinutes",
+        "mode",
+        "starsEarned",
+        "studyDate",
+        "createdAt"
+      ]
+    },
+    "Challenge": {
+      "title": "Challenge",
+      "description": "A personal study challenge goal with progress tracking and milestone completion.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "metricType": {
+          "type": "string",
+          "enum": ["minutes", "sessions", "streak"]
+        },
+        "targetValue": {
+          "type": "number"
+        },
+        "currentValue": {
+          "type": "number"
+        },
+        "rewardStars": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "completed"]
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "metricType",
+        "targetValue",
+        "currentValue",
+        "rewardStars",
+        "status",
+        "dueDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Non-PII public study leaderboard summary shared with authenticated learners.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "totalMinutes": {
+          "type": "number"
+        },
+        "stars": {
+          "type": "number"
+        },
+        "streakDays": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "totalMinutes",
+        "stars",
+        "streakDays",
+        "updatedAt"
+      ]
+    },
+    "StudyRoomEntry": {
+      "title": "StudyRoomEntry",
+      "description": "Live study hall presence entry showing what subject a learner is focusing on right now.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "subjectName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["focusing", "idle"]
+        },
+        "todayMinutes": {
+          "type": "number"
+        },
+        "streakDays": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "subjectName",
+        "status",
+        "todayMinutes",
+        "streakDays",
+        "updatedAt"
+      ]
+    },
+    "CommunityChallenge": {
+      "title": "CommunityChallenge",
+      "description": "Shared multi-user study challenge that any signed-in learner can join and contribute to.",
+      "type": "object",
+      "properties": {
+        "creatorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "creatorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "metricType": {
+          "type": "string",
+          "enum": ["minutes", "sessions"]
+        },
+        "targetValue": {
+          "type": "number"
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "completed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "creatorId",
+        "creatorName",
+        "title",
+        "metricType",
+        "targetValue",
+        "dueDate",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CommunityParticipant": {
+      "title": "CommunityParticipant",
+      "description": "Individual learner contribution to a shared community challenge.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "contributionMinutes": {
+          "type": "number"
+        },
+        "contributionSessions": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "contributionMinutes",
+        "contributionSessions",
+        "updatedAt"
+      ]
+    },
+    "WeeklyScore": {
+      "title": "WeeklyScore",
+      "description": "Public per-week study minutes score for a signed-in learner used to rank the weekly champion.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "weekId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "minutes": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "weekId",
+        "minutes",
+        "updatedAt"
+      ]
+    },
+    "WeeklyWinner": {
+      "title": "WeeklyWinner",
+      "description": "Official weekly champion record awarding 10 Aster Stars to the top learner of each completed week.",
+      "type": "object",
+      "properties": {
+        "weekId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "winnerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "winnerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "minutes": {
+          "type": "number"
+        },
+        "rewardStars": {
+          "type": "number"
+        },
+        "claimed": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "weekId",
+        "winnerUid",
+        "winnerName",
+        "minutes",
+        "rewardStars",
+        "claimed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminMessage": {
+      "title": "AdminMessage",
+      "description": "Direct study reminder sent strictly by the verified admin UID cjGLIQf5S2SwmpkUO9TYMj5sQHu2 to a specific learner.",
+      "type": "object",
+      "properties": {
+        "senderUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "recipientUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "senderUid",
+        "senderName",
+        "recipientUid",
+        "recipientName",
+        "message",
+        "read",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LiveCheckIn": {
+      "title": "LiveCheckIn",
+      "description": "Consensual WebRTC study check-in session initiated strictly by admin UID cjGLIQf5S2SwmpkUO9TYMj5sQHu2 and activated only upon explicit learner approval.",
+      "type": "object",
+      "properties": {
+        "adminUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "adminName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "studentUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["requested", "active", "declined", "ended"]
+        },
+        "mediaMode": {
+          "type": "string",
+          "enum": ["video_audio", "audio_only"]
+        },
+        "adminCamEnabled": {
+          "type": "boolean"
+        },
+        "adminMicEnabled": {
+          "type": "boolean"
+        },
+        "offerSdp": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "answerSdp": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "adminUid",
+        "adminName",
+        "studentUid",
+        "studentName",
+        "status",
+        "mediaMode",
+        "adminCamEnabled",
+        "adminMicEnabled",
+        "offerSdp",
+        "answerSdp",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "IceCandidateEntry": {
+      "title": "IceCandidateEntry",
+      "description": "WebRTC ICE candidate for signaling between admin and consented learner.",
+      "type": "object",
+      "properties": {
+        "senderUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipientUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "candidate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "sdpMid": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "sdpMLineIndex": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "senderUid",
+        "recipientUid",
+        "candidate",
+        "sdpMid",
+        "sdpMLineIndex",
+        "createdAt"
+      ]
+    },
+    "StudyCheer": {
+      "title": "StudyCheer",
+      "description": "Real-time daily encouragement reaction sent from one signed-in learner to another in the live study hall.",
+      "type": "object",
+      "properties": {
+        "senderUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "recipientUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cheerType": {
+          "type": "string",
+          "enum": ["fire", "clap", "star"]
+        },
+        "cheerDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "senderUid",
+        "senderName",
+        "recipientUid",
+        "cheerType",
+        "cheerDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Peer-to-peer direct message between two authenticated learners.",
+      "type": "object",
+      "properties": {
+        "senderUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "recipientUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "senderUid",
+        "senderName",
+        "recipientUid",
+        "recipientName",
+        "message",
+        "read",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GroupStudyRoom": {
+      "title": "GroupStudyRoom",
+      "description": "Named collaborative study room where learners focus together and chat live.",
+      "type": "object",
+      "properties": {
+        "creatorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "creatorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "subjectTag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50
+        },
+        "targetMinutes": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "archived"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "creatorId",
+        "creatorName",
+        "title",
+        "subjectTag",
+        "targetMinutes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GroupRoomMember": {
+      "title": "GroupRoomMember",
+      "description": "Active participant presence inside a named group study room.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "isFocusing": {
+          "type": "boolean"
+        },
+        "todayMinutes": {
+          "type": "number"
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "isFocusing",
+        "todayMinutes",
+        "joinedAt",
+        "updatedAt"
+      ]
+    },
+    "GroupRoomMessage": {
+      "title": "GroupRoomMessage",
+      "description": "Live chat message posted inside a group study room.",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "roomId",
+        "senderUid",
+        "senderName",
+        "text",
+        "createdAt"
+      ]
+    },
+    "FriendChallenge": {
+      "title": "FriendChallenge",
+      "description": "Head-to-head 1v1 study challenge between two learners.",
+      "type": "object",
+      "properties": {
+        "challengerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "challengerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "opponentUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "opponentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "metricType": {
+          "type": "string",
+          "enum": ["minutes", "sessions"]
+        },
+        "targetValue": {
+          "type": "number"
+        },
+        "challengerProgress": {
+          "type": "number"
+        },
+        "opponentProgress": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "active", "declined", "completed"]
+        },
+        "winnerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^$|^[a-zA-Z0-9_\\-]+$"
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "challengerUid",
+        "challengerName",
+        "opponentUid",
+        "opponentName",
+        "title",
+        "metricType",
+        "targetValue",
+        "challengerProgress",
+        "opponentProgress",
+        "status",
+        "winnerUid",
+        "dueDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private study challenge profile owned exclusively by userId."
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": {
+        "$ref": "#/entities/Subject"
+      },
+      "description": "Subjects created and tracked by userId."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/StudySession"
+      },
+      "description": "Completed focus and manual study sessions belonging to userId."
+    },
+    "/users/{userId}/challenges/{challengeId}": {
+      "schema": {
+        "$ref": "#/entities/Challenge"
+      },
+      "description": "Personal study challenges created by userId."
+    },
+    "/leaderboard/{userId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Non-PII public study leaderboard entry readable by signed-in users and writable only by userId."
+    },
+    "/studyRooms/{userId}": {
+      "schema": {
+        "$ref": "#/entities/StudyRoomEntry"
+      },
+      "description": "Real-time shared study hall presence readable by signed-in users and writable only by userId."
+    },
+    "/communityChallenges/{challengeId}": {
+      "schema": {
+        "$ref": "#/entities/CommunityChallenge"
+      },
+      "description": "Shared multi-user study challenges visible to all signed-in learners."
+    },
+    "/communityChallenges/{challengeId}/participants/{userId}": {
+      "schema": {
+        "$ref": "#/entities/CommunityParticipant"
+      },
+      "description": "Per-learner contribution inside a shared community challenge."
+    },
+    "/weeklyScores/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/WeeklyScore"
+      },
+      "description": "Weekly study minutes per learner keyed as {weekId}_{uid}."
+    },
+    "/weeklyWinners/{weekId}": {
+      "schema": {
+        "$ref": "#/entities/WeeklyWinner"
+      },
+      "description": "Immutable weekly winner record awarding 10 Aster Stars per completed week."
+    },
+    "/adminMessages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/AdminMessage"
+      },
+      "description": "One-way admin-to-learner reminders writable exclusively by UID cjGLIQf5S2SwmpkUO9TYMj5sQHu2."
+    },
+    "/liveCheckIns/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/LiveCheckIn"
+      },
+      "description": "Consensual WebRTC study check-in session readable only by admin and the target learner."
+    },
+    "/liveCheckIns/{sessionId}/studentCandidates/{candidateId}": {
+      "schema": {
+        "$ref": "#/entities/IceCandidateEntry"
+      },
+      "description": "WebRTC ICE candidates published by the consented learner."
+    },
+    "/liveCheckIns/{sessionId}/adminCandidates/{candidateId}": {
+      "schema": {
+        "$ref": "#/entities/IceCandidateEntry"
+      },
+      "description": "WebRTC ICE candidates published by admin UID cjGLIQf5S2SwmpkUO9TYMj5sQHu2."
+    },
+    "/studyCheers/{cheerId}": {
+      "schema": {
+        "$ref": "#/entities/StudyCheer"
+      },
+      "description": "Daily peer encouragement reactions keyed as {cheerDate}_{senderUid}_{recipientUid}."
+    },
+    "/directMessages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/DirectMessage"
+      },
+      "description": "Peer-to-peer direct study messages readable only by sender, recipient, or admin."
+    },
+    "/groupStudyRooms/{roomId}": {
+      "schema": {
+        "$ref": "#/entities/GroupStudyRoom"
+      },
+      "description": "Named group study rooms visible to signed-in learners."
+    },
+    "/groupStudyRooms/{roomId}/members/{userId}": {
+      "schema": {
+        "$ref": "#/entities/GroupRoomMember"
+      },
+      "description": "Active learners present inside a named group study room."
+    },
+    "/groupStudyRooms/{roomId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/GroupRoomMessage"
+      },
+      "description": "Live chat messages posted inside a named group study room."
+    },
+    "/friendChallenges/{challengeId}": {
+      "schema": {
+        "$ref": "#/entities/FriendChallenge"
+      },
+      "description": "Head-to-head 1v1 study challenges between two learners."
+    }
+  }
+}

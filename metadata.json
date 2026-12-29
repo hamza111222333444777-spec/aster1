@@ -1,0 +1,6 @@
+{
+  "name": "Tahady Elmzakra Aster",
+  "description": "Bilingual study challenge, Pomodoro focus arena, and subject mastery tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

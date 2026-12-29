@@ -1,0 +1,495 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ASTER PRO DESIGN SYSTEM (Dynamic Accent Themes + Aster Universe) */
+:root,
+:root[data-aster-accent="lavender"] {
+  --aster-bg: #0b0a18;
+  --aster-sidebar: #0f0e21;
+  --aster-surface: #111626;
+  --aster-accent-1: #a794f8;
+  --aster-accent-2: #8b73f3;
+  --aster-accent-3: #6f57e6;
+  --aster-accent-glow: rgba(139, 115, 243, 0.34);
+  --aster-secondary: #22d3ee;
+  --aster-text: #f8fafc;
+  --aster-muted: #94a3b8;
+  --aster-radius: 20px;
+}
+
+:root[data-aster-accent="ocean"] {
+  --aster-accent-1: #38bdf8;
+  --aster-accent-2: #0ea5e9;
+  --aster-accent-3: #2563eb;
+  --aster-accent-glow: rgba(14, 165, 233, 0.34);
+}
+
+:root[data-aster-accent="emerald"] {
+  --aster-accent-1: #34d399;
+  --aster-accent-2: #10b981;
+  --aster-accent-3: #0d9488;
+  --aster-accent-glow: rgba(16, 185, 129, 0.32);
+}
+
+:root[data-aster-accent="sunset"] {
+  --aster-accent-1: #f472b6;
+  --aster-accent-2: #ec4899;
+  --aster-accent-3: #9333ea;
+  --aster-accent-glow: rgba(236, 72, 153, 0.34);
+}
+
+:root[data-aster-accent="amber"] {
+  --aster-accent-1: #fbbf24;
+  --aster-accent-2: #f59e0b;
+  --aster-accent-3: #ea580c;
+  --aster-accent-glow: rgba(245, 158, 11, 0.34);
+}
+
+.dark body {
+  background: var(--aster-bg);
+  color: var(--aster-text);
+}
+
+/* Subtle Animated Aster Universe Background Layer */
+.aster-universe-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 18% 8%, color-mix(in srgb, var(--aster-accent-2) 12%, transparent) 0%, transparent 45%),
+    radial-gradient(ellipse at 86% 85%, color-mix(in srgb, var(--aster-accent-3) 8%, transparent) 0%, transparent 45%);
+}
+
+.dark .aster-universe-bg {
+  background:
+    radial-gradient(ellipse at 20% 0%, color-mix(in srgb, var(--aster-accent-2) 20%, transparent) 0%, transparent 46%),
+    radial-gradient(ellipse at 84% 92%, color-mix(in srgb, var(--aster-accent-3) 14%, transparent) 0%, transparent 46%),
+    var(--aster-bg);
+}
+
+.aster-universe-stars {
+  position: absolute;
+  inset: -40px;
+  opacity: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, 0.65) 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 72%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 34%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 14%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 58%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 24%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 84%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 54% 86%, rgba(255, 255, 255, 0.45) 50%, transparent 51%);
+  background-size: 460px 460px;
+  animation: asterStarDrift 48s linear infinite;
+}
+
+.dark .aster-universe-stars {
+  opacity: 0.72;
+}
+
+.aster-universe-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  opacity: 0.14;
+  animation: asterOrbDrift 18s ease-in-out infinite alternate;
+}
+
+.dark .aster-universe-orb {
+  opacity: 0.24;
+}
+
+@keyframes asterStarDrift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-40px, -40px, 0);
+  }
+}
+
+@keyframes asterOrbDrift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(28px, -22px, 0) scale(1.08);
+  }
+}
+
+/* Smooth Page Transition */
+@keyframes asterPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.aster-page-enter {
+  animation: asterPageEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aster-card {
+  border-radius: var(--aster-radius);
+  transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.dark .aster-card {
+  background: rgba(17, 22, 38, 0.9);
+  border-color: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .aster-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--aster-accent-1) 42%, transparent);
+  box-shadow: 0 12px 34px rgba(10, 9, 24, 0.45);
+}
+
+.aster-btn-pro {
+  background: linear-gradient(135deg, var(--aster-accent-1) 0%, var(--aster-accent-2) 55%, var(--aster-accent-3) 100%);
+  color: #ffffff;
+  transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+
+.aster-btn-pro:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px var(--aster-accent-glow);
+  filter: brightness(1.05);
+}
+
+.aster-progress {
+  height: 10px;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.dark .aster-progress {
+  background: #232a42;
+}
+
+.aster-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--aster-accent-1), var(--aster-accent-3), var(--aster-secondary));
+  transition: width 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes asterFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aster-fade-up {
+  animation: asterFadeUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Signature Dynamic Welcome Hero */
+.aster-hero {
+  border-radius: 26px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--aster-accent-1) 0%, var(--aster-accent-2) 52%, var(--aster-accent-3) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 18px 46px var(--aster-accent-glow);
+}
+
+.aster-hero-pill {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.aster-quick-timer {
+  background: color-mix(in srgb, var(--aster-accent-3) 68%, rgba(255, 255, 255, 0.16));
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 14px 36px rgba(15, 10, 42, 0.28);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.aster-level-orb {
+  background: linear-gradient(135deg, var(--aster-accent-1), var(--aster-accent-3));
+  box-shadow: 0 0 22px var(--aster-accent-glow);
+}
+
+.aster-nav-active {
+  background: linear-gradient(135deg, var(--aster-accent-1) 0%, var(--aster-accent-2) 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px var(--aster-accent-glow);
+}
+
+.dark .aster-sidebar {
+  background: rgba(15, 14, 33, 0.94);
+  border-color: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Floating XP Gain Burst */
+@keyframes asterXpFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 24px) scale(0.82);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, 0px) scale(1.06);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -28px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -58px) scale(0.92);
+  }
+}
+
+.animate-aster-xp-float {
+  animation: asterXpFloat 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Achievement Badge Unlock Shimmer */
+@keyframes asterBadgeShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.aster-badge-unlocked {
+  position: relative;
+  overflow: hidden;
+}
+
+.aster-badge-unlocked::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  animation: asterBadgeShimmer 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Companion Gentle Float */
+@keyframes asterCompanionFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+.animate-aster-companion {
+  animation: asterCompanionFloat 3.4s ease-in-out infinite;
+}
+
+@keyframes asterModalEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(18px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes asterTrophyFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-3deg);
+  }
+}
+
+@keyframes asterConfettiBurst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), var(--ty, -120px), 0) scale(1) rotate(var(--rot, 180deg));
+  }
+}
+
+.animate-aster-modal {
+  animation: asterModalEnter 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-aster-trophy {
+  animation: asterTrophyFloat 2.4s ease-in-out infinite;
+}
+
+.animate-aster-confetti {
+  animation: asterConfettiBurst 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aster-universe-stars,
+  .aster-universe-orb,
+  .aster-page-enter,
+  .aster-fade-up,
+  .animate-aster-companion,
+  .animate-aster-xp-float,
+  .aster-badge-unlocked::after,
+  .animate-aster-modal,
+  .animate-aster-trophy,
+  .animate-aster-confetti {
+    animation: none !important;
+  }
+  .dark .aster-card:hover,
+  .aster-btn-pro:hover:not(:disabled) {
+    transform: none !important;
+  }
+}
+
+/* Aster Pro: readable focus and responsive dashboard surfaces */
+.dark main .rounded-xl.border, .dark main .rounded-2xl.border {
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 26px rgb(2 6 23 / 18%);
+}
+main :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--aster-accent-2);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  main .rounded-xl.border, main .rounded-2xl.border {
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+  .dark main .rounded-xl.border:hover, .dark main .rounded-2xl.border:hover {
+    border-color: color-mix(in srgb, var(--aster-accent-1) 42%, transparent);
+    box-shadow: 0 10px 30px rgba(32, 24, 72, 0.28);
+  }
+}
+@media (max-width: 640px) {
+  main :is(input, select, textarea) { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  main *, main *::before, main *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ASTER UNIVERSE PAGE */
+.au-orb-float {
+  filter: drop-shadow(0 0 38px var(--aster-accent-glow));
+  animation: auFloatOrb 4.2s ease-in-out infinite;
+}
+
+@keyframes auFloatOrb {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.au-world-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.au-world-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--aster-accent-1) 60%, transparent);
+  box-shadow: 0 16px 38px var(--aster-accent-glow);
+}
+
+.au-world-card.au-locked {
+  filter: saturate(0.48);
+}
+
+.au-world-card.au-locked:hover {
+  transform: translateY(-2px);
+}
+
+.au-world-glow {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 9999px;
+  top: -52px;
+  inset-inline-end: -52px;
+  filter: blur(58px);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.au-hero-surface {
+  background:
+    radial-gradient(circle at 82% 50%, color-mix(in srgb, var(--aster-accent-1) 42%, transparent), transparent 38%),
+    linear-gradient(125deg, #171a37 0%, #251d50 58%, #101d3e 100%);
+  border: 1px solid rgba(165, 140, 255, 0.34);
+  box-shadow: 0 18px 46px rgba(10, 8, 28, 0.36);
+}
+
+.light .au-hero-surface {
+  background:
+    radial-gradient(circle at 82% 50%, color-mix(in srgb, var(--aster-accent-1) 35%, transparent), transparent 40%),
+    linear-gradient(125deg, var(--aster-accent-3) 0%, var(--aster-accent-2) 55%, #1e1b4b 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .au-orb-float {
+    animation: none !important;
+  }
+  .au-world-card:hover {
+    transform: none !important;
+  }
+}
+

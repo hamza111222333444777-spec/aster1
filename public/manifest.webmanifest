@@ -1,0 +1,18 @@
+{
+  "name": "تحدي المذاكرة أستر — Tahady Elmzakra Aster",
+  "short_name": "أستر للمذاكرة",
+  "description": "Bilingual study challenge, Pomodoro focus arena, and subject mastery tracker.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0B101B",
+  "theme_color": "#0B101B",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aster Pro | منصة التعلم الذكية</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#080b18;
+  --panel:#11172a;
+  --panel2:#171f36;
+  --border:rgba(255,255,255,.08);
+  --text:#f3f5ff;
+  --muted:#929bb8;
+  --primary:#8b5cf6;
+  --secondary:#22d3ee;
+  --green:#34d399;
+  --pink:#f472b6;
+  --yellow:#fbbf24;
+  --radius:20px;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:
+    radial-gradient(circle at 80% 0%,rgba(92,60,190,.15),transparent 28%),
+    radial-gradient(circle at 5% 80%,rgba(34,211,238,.07),transparent 25%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Cairo',sans-serif;
+  min-height:100vh;
+}
+
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; }
+
+.app {
+  display:flex;
+  min-height:100vh;
+}
+
+.sidebar {
+  width:255px;
+  background:rgba(13,18,35,.96);
+  border-left:1px solid var(--border);
+  padding:24px 16px;
+  position:fixed;
+  right:0;
+  top:0;
+  bottom:0;
+  overflow-y:auto;
+  z-index:20;
+  backdrop-filter:blur(20px);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:0 10px 25px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:20px;
+}
+
+.brand-logo {
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  font-size:25px;
+  font-weight:900;
+  box-shadow:0 0 25px rgba(139,92,246,.3);
+}
+
+.brand h2 { margin:0; font-size:20px; }
+.brand small { color:var(--muted); }
+
+.nav-label {
+  color:#727c9c;
+  font-size:11px;
+  font-weight:800;
+  padding:15px 12px 8px;
+}
+
+.nav-btn {
+  width:100%;
+  border:0;
+  color:#aeb7d0;
+  background:transparent;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  border-radius:12px;
+  text-align:right;
+  margin:3px 0;
+  transition:.2s;
+}
+
+.nav-btn:hover,.nav-btn.active {
+  color:white;
+  background:linear-gradient(90deg,rgba(139,92,246,.2),rgba(34,211,238,.08));
+}
+
+.nav-btn.active {
+  border-right:3px solid var(--secondary);
+}
+
+.nav-icon {
+  font-size:19px;
+  width:25px;
+  text-align:center;
+}
+
+.main {
+  width:calc(100% - 255px);
+  margin-right:255px;
+  padding:30px;
+  max-width:1700px;
+}
+
+.topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:28px;
+}
+
+.topbar h1 { font-size:26px; margin:0; }
+.topbar p { color:var(--muted); margin:3px 0 0; font-size:13px; }
+
+.profile {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:8px 13px;
+  border-radius:15px;
+}
+
+.avatar {
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:linear-gradient(135deg,#7c3aed,#06b6d4);
+  font-size:19px;
+}
+
+.profile strong { font-size:13px; }
+.profile small { display:block;color:var(--muted);font-size:11px; }
+
+.page { display:none; animation:fade .3s ease; }
+.page.active { display:block; }
+
+@keyframes fade {
+  from { opacity:0;transform:translateY(8px); }
+  to { opacity:1;transform:translateY(0); }
+}
+
+.grid {
+  display:grid;
+  gap:18px;
+}
+
+.stats-grid {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  margin-bottom:22px;
+}
+
+.card {
+  background:linear-gradient(145deg,rgba(23,31,54,.96),rgba(15,21,40,.96));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px;
+  min-width:0;
+  transition:.25s;
+}
+
+.card:hover {
+  border-color:rgba(139,92,246,.35);
+  transform:translateY(-2px);
+}
+
+.stat-card {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.stat-icon {
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  background:rgba(139,92,246,.15);
+  font-size:23px;
+}
+
+.stat-card small { color:var(--muted); }
+.stat-card h2 { margin:4px 0 0;font-size:25px; }
+
+.section-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:25px 0 15px;
+}
+
+.section-heading h2 { font-size:19px;margin:0; }
+.section-heading p { color:var(--muted);font-size:12px;margin:3px 0 0; }
+
+.btn {
+  border:0;
+  padding:10px 17px;
+  border-radius:12px;
+  color:white;
+  background:linear-gradient(135deg,var(--primary),#6650df);
+  font-weight:800;
+  transition:.2s;
+}
+
+.btn:hover { filter:brightness(1.15);transform:translateY(-1px); }
+
+.btn.secondary {
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+
+.btn.cyan {
+  background:linear-gradient(135deg,#0891b2,#2563eb);
+}
+
+.btn.danger {
+  background:linear-gradient(135deg,#e11d48,#be123c);
+}
+
+.btn.small { padding:7px 12px;font-size:12px; }
+
+.hero {
+  background:
+    radial-gradient(circle at 10% 20%,rgba(34,211,238,.2),transparent 30%),
+    linear-gradient(120deg,#27205c,#171a3c 55%,#102d45);
+  border:1px solid rgba(139,92,246,.25);
+  border-radius:25px;
+  padding:30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  overflow:hidden;
+  margin-bottom:22px;
+}
+
+.hero h2 { font-size:28px;margin:0 0 8px; }
+.hero p { color:#c2c9e2;margin:0 0 20px; }
+.hero-art { font-size:85px;filter:drop-shadow(0 0 25px #8b5cf6); }
+
+.two-columns {
+  grid-template-columns:1.5fr 1fr;
+}
+
+.progress {
+  height:9px;
+  background:#242d49;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+
+.progress div {
+  height:100%;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  border-radius:20px;
+  transition:width .4s;
+}
+
+.muted { color:var(--muted); }
+.small-text { font-size:12px; }
+
+.task-row {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.task-row:last-child { border-bottom:0; }
+
+.task-check {
+  width:19px;
+  height:19px;
+  accent-color:var(--primary);
+}
+
+.task-row.done .task-name {
+  text-decoration:line-through;
+  opacity:.5;
+}
+
+.task-name { flex:1;font-weight:700;font-size:14px; }
+
+.tag {
+  background:rgba(139,92,246,.15);
+  color:#c4b5fd;
+  padding:5px 9px;
+  border-radius:9px;
+  font-size:11px;
+}
+
+.input {
+  width:100%;
+  padding:12px 14px;
+  border-radius:12px;
+  background:#0b1122;
+  color:white;
+  border:1px solid var(--border);
+  outline:none;
+  margin-bottom:12px;
+}
+
+.input:focus { border-color:var(--primary); }
+
+.timer-wrap {
+  text-align:center;
+  padding:35px 15px;
+}
+
+.timer-circle {
+  width:260px;
+  height:260px;
+  margin:25px auto;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:
+    radial-gradient(circle,#11172a 62%,transparent 63%),
+    conic-gradient(var(--secondary) 0deg,var(--primary) 240deg,#27314d 240deg);
+  box-shadow:0 0 45px rgba(139,92,246,.15);
+}
+
+.timer-time {
+  font-size:57px;
+  font-weight:900;
+  direction:ltr;
+  font-variant-numeric:tabular-nums;
+}
+
+.timer-controls {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.flashcard {
+  max-width:550px;
+  min-height:230px;
+  margin:25px auto;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:30px;
+  font-size:22px;
+  font-weight:800;
+  cursor:pointer;
+  background:linear-gradient(145deg,#28205d,#132e4b);
+  border:1px solid rgba(139,92,246,.3);
+  border-radius:25px;
+}
+
+.feature-grid {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.feature-card {
+  min-height:160px;
+  cursor:pointer;
+}
+
+.feature-card .emoji { font-size:32px; }
+.feature-card h3 { margin:10px 0 5px; }
+.feature-card p { margin:0;color:var(--muted);font-size:12px; }
+
+.list-item {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.list-item:last-child { border:0; }
+
+.rank {
+  width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:var(--panel2);
+  font-weight:900;
+}
+
+.podium {
+  display:flex;
+  align-items:end;
+  justify-content:center;
+  gap:12px;
+  margin:35px 0;
+}
+
+.podium-place {
+  flex:1;
+  max-width:150px;
+  text-align:center;
+}
+
+.podium-person { font-size:28px; }
+.podium-block {
+  background:linear-gradient(180deg,#7654d8,#292654);
+  border-radius:14px 14px 0 0;
+  margin-top:10px;
+  padding:20px 5px;
+  font-weight:900;
+}
+.podium-place:nth-child(2) .podium-block { height:125px; }
+.podium-place:nth-child(1) .podium-block { height:90px; }
+.podium-place:nth-child(3) .podium-block { height:70px; }
+
+.chat-box {
+  height:300px;
+  overflow-y:auto;
+  padding:15px;
+  background:#0b1122;
+  border-radius:15px;
+  margin-bottom:15px;
+}
+
+.message {
+  padding:11px 14px;
+  background:#20294a;
+  border-radius:14px;
+  margin-bottom:10px;
+  max-width:85%;
+  font-size:13px;
+}
+
+.message.me {
+  background:#4c3b8e;
+  margin-right:auto;
+}
+
+.bottom-nav { display:none; }
+
+.toast {
+  position:fixed;
+  bottom:25px;
+  left:25px;
+  background:#20294a;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px 18px;
+  opacity:0;
+  transform:translateY(15px);
+  transition:.3s;
+  z-index:100;
+  pointer-events:none;
+}
+
+.toast.show { opacity:1;transform:translateY(0); }
+
+.badge {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:9px 12px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--panel2);
+  margin:5px;
+  font-size:12px;
+}
+
+.bot {
+  font-size:70px;
+  text-align:center;
+  filter:drop-shadow(0 0 25px rgba(34,211,238,.3));
+}
+
+.footer-note {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.8;
+  margin-top:20px;
+}
+
+@media(max-width:1000px) {
+  .stats-grid { grid-template-columns:repeat(2,1fr); }
+  .feature-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:750px) {
+  .sidebar { display:none; }
+  .main { width:100%;margin:0;padding:17px 14px 95px; }
+  .topbar h1 { font-size:21px; }
+  .topbar { align-items:flex-start; }
+  .profile { padding:6px; }
+  .profile div:last-child { display:none; }
+  .hero { padding:22px; }
+  .hero h2 { font-size:22px; }
+  .hero-art { font-size:55px; }
+  .two-columns { grid-template-columns:1fr; }
+  .feature-grid { grid-template-columns:repeat(2,1fr); }
+  .bottom-nav {
+    position:fixed;
+    bottom:0;
+    right:0;
+    left:0;
+    display:flex;
+    justify-content:space-around;
+    background:rgba(13,18,35,.97);
+    border-top:1px solid var(--border);
+    padding:9px 3px calc(9px + env(safe-area-inset-bottom));
+    z-index:30;
+    backdrop-filter:blur(18px);
+  }
+  .bottom-nav button {
+    border:0;
+    background:none;
+    color:var(--muted);
+    font-size:10px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:3px;
+  }
+  .bottom-nav button span { font-size:19px; }
+  .bottom-nav button.active { color:var(--secondary); }
+  .timer-circle { width:220px;height:220px; }
+  .timer-time { font-size:45px; }
+}
+
+@media(max-width:420px) {
+  .stats-grid { gap:10px; }
+  .stat-card { padding:12px;gap:9px; }
+  .stat-icon { width:39px;height:39px;font-size:18px; }
+  .stat-card h2 { font-size:20px; }
+  .feature-grid { gap:10px; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-logo">A</div>
+    <div>
+      <h2>ASTER PRO</h2>
+      <small>Learn Beyond Limits</small>
+    </div>
+  </div>
+
+  <div class="nav-label">الرئيسية</div>
+  <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">⌂</span> لوحة التحكم</button>
+  <button class="nav-btn" data-page="ai"><span class="nav-icon">✦</span> المدرس الذكي</button>
+  <button class="nav-btn" data-page="planner"><span class="nav-icon">▤</span> خطة المذاكرة</button>
+  <button class="nav-btn" data-page="focus"><span class="nav-icon">◷</span> غرفة التركيز</button>
+
+  <div class="nav-label">التعلم</div>
+  <button class="nav-btn" data-page="flashcards"><span class="nav-icon">▣</span> البطاقات الذكية</button>
+  <button class="nav-btn" data-page="exams"><span class="nav-icon">✎</span> محاكي الامتحانات</button>
+  <button class="nav-btn" data-page="library"><span class="nav-icon">▥</span> المكتبة</button>
+  <button class="nav-btn" data-page="galaxy"><span class="nav-icon">✧</span> مجرة المعرفة</button>
+
+  <div class="nav-label">عالم ASTER</div>
+  <button class="nav-btn" data-page="companion"><span class="nav-icon">🤖</span> رفيق Aster</button>
+  <button class="nav-btn" data-page="challenges"><span class="nav-icon">⚔️</span> التحديات</button>
+  <button class="nav-btn" data-page="guilds"><span class="nav-icon">♧</span> الفرق والمنافسات</button>
+  <button class="nav-btn" data-page="classroom"><span class="nav-icon">◈</span> الفصل الهولوجرافي</button>
+  <button class="nav-btn" data-page="museum"><span class="nav-icon">🏆</span> متحف الإنجازات</button>
+  <button class="nav-btn" data-page="dna"><span class="nav-icon">🧬</span> خريطة تطوري</button>
+  <button class="nav-btn" data-page="events"><span class="nav-icon">🌍</span> الأحداث العالمية</button>
+
+  <div class="nav-label">المجتمع</div>
+  <button class="nav-btn" data-page="leaderboard"><span class="nav-icon">♛</span> لوحة الصدارة</button>
+  <button class="nav-btn" data-page="community"><span class="nav-icon">◎</span> المجتمع</button>
+  <button class="nav-btn" data-page="personal"><span class="nav-icon">◉</span> مساحتي الشخصية</button>
+  <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙️</span> الإعدادات</button>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <div>
+    <h1 id="pageTitle">لوحة التحكم</h1>
+    <p id="todayText">أهلاً بك في عالم التعلم الذكي</p>
+  </div>
+  <div class="profile">
+    <div class="avatar">👨‍🚀</div>
+    <div>
+      <strong id="userName">طالب Aster</strong>
+      <small id="topLevel">المستوى 1</small>
+    </div>
+  </div>
+</header>
+
+<!-- Dashboard -->
+<section class="page active" id="dashboard">
+  <div class="hero">
+    <div>
+      <span class="tag">🚀 رحلتك تبدأ من هنا</span>
+      <h2>أهلاً بك في Aster Pro</h2>
+      <p>كل يوم فرصة جديدة لتصبح أفضل من الأمس.</p>
+      <button class="btn" onclick="showPage('planner')">ابدأ المذاكرة الآن ←</button>
+    </div>
+    <div class="hero-art">🌌</div>
+  </div>
+
+  <div class="grid stats-grid">
+    <div class="card stat-card">
+      <div class="stat-icon">⚡</div>
+      <div><small>إجمالي XP</small><h2 id="dashXP">0</h2></div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-icon">🎯</div>
+      <div><small>المستوى</small><h2 id="dashLevel">1</h2></div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-icon">📚</div>
+      <div><small>المهام المكتملة</small><h2 id="dashTasks">0</h2></div>
+    </div>
+    <div class="card stat-card">
+      <div class="stat-icon">🔥</div>
+      <div><small>وقت التركيز</small><h2 id="dashTime">0 د</h2></div>
+    </div>
+  </div>
+
+  <div class="grid two-columns">
+    <div class="card">
+      <div class="section-heading">
+        <div><h2>مهامك اليوم</h2><p>خطوة صغيرة تصنع فرقاً كبيراً</p></div>
+        <button class="btn small secondary" onclick="showPage('planner')">عرض الكل</button>
+      </div>
+      <div id="dashboardTasks"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-heading">
+        <div><h2>تقدم المستوى</h2><p>رحلتك نحو المستوى التالي</p></div>
+        <span>🌟</span>
+      </div>
+      <h2 id="levelProgressText">0 / 500 XP</h2>
+      <div class="progress"><div id="levelProgress" style="width:0%"></div></div>
+      <p class="muted small-text">استمر في التعلم واجمع نقاط الخبرة.</p>
+      <div class="section-heading"><h2>رفيقك اليوم</h2></div>
+      <div class="bot" style="font-size:48px" id="miniBot">🤖</div>
+      <p class="muted small-text" style="text-align:center" id="botMessage">أنا رفيقك في رحلة التعلم!</p>
+    </div>
+  </div>
+
+  <div class="section-heading"><h2>اكتشف عالم Aster</h2></div>
+  <div class="grid feature-grid">
+    <div class="card feature-card" onclick="showPage('focus')"><div class="emoji">⏱️</div><h3>غرفة التركيز</h3><p>نظّم وقتك وابدأ جلسة مذاكرة.</p></div>
+    <div class="card feature-card" onclick="showPage('galaxy')"><div class="emoji">🌌</div><h3>مجرة المعرفة</h3><p>اكتشف عوالم ومواد جديدة.</p></div>
+    <div class="card feature-card" onclick="showPage('challenges')"><div class="emoji">⚔️</div><h3>معارك المعرفة</h3><p>اختبر نفسك وتحدى قدراتك.</p></div>
+  </div>
+</section>
+
+<!-- AI Tutor -->
+<section class="page" id="ai">
+  <div class="card">
+    <div class="section-heading">
+      <div><h2>✦ Aster AI Tutor</h2><p>مساعدك التعليمي الذكي</p></div>
+      <span class="tag">نسخة تجريبية</span>
+    </div>
+    <div class="chat-box" id="chatBox">
+      <div class="message">مرحباً! أنا مساعد Aster. اكتب السؤال الذي تريد المساعدة فيه.</div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <input class="input" id="chatInput" placeholder="اكتب سؤالك هنا..." style="margin:0">
+      <button class="btn" onclick="sendChat()">إرسال</button>
+    </div>
+    <p class="footer-note">هذه واجهة تجريبية للمدرس الذكي. للحصول على إجابات ذكاء اصطناعي فعلية، يجب ربطها بخدمة AI آمنة عبر Backend وAPI.</p>
+  </div>
+</section>
+
+<!-- Planner -->
+<section class="page" id="planner">
+  <div class="card">
+    <div class="section-heading">
+      <div><h2>خطة المذاكرة</h2><p>أضف مهامك وتابع إنجازك.</p></div>
+      <span class="tag">+20 XP لكل مهمة</span>
+    </div>
+    <div class="grid" style="grid-template-columns:2fr 1fr 1fr auto;align-items:start">
+      <input class="input" id="taskInput" placeholder="اسم المهمة..." style="margin:0">
+      <select class="input" id="taskSubject" style="margin:0">
+        <option>رياضيات</option><option>علوم</option><option>لغة عربية</option>
+        <option>لغة إنجليزية</option><option>تاريخ</option><option>أخرى</option>
+      </select>
+      <select class="input" id="taskPriority" style="margin:0">
+        <option>عادية</option><option>مهمة</option><option>عاجلة</option>
+      </select>
+      <button class="btn" onclick="addTask()">إضافة</button>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <div class="section-heading"><h2>قائمة المهام</h2><span class="muted" id="taskCount">0 مهام</span></div>
+    <div id="taskList"></div>
+  </div>
+</section>
+
+<!-- Focus -->
+<section class="page" id="focus">
+  <div class="card timer-wrap">
+    <span class="tag">◷ Focus Room</span>
+    <h2>غرفة التركيز</h2>
+    <p class="muted">ركز على هدف واحد واترك الباقي للحظة القادمة.</p>
+    <div>
+      <button class="btn small secondary" onclick="setTimer(25)">25 دقيقة</button>
+      <button class="btn small secondary" onclick="setTimer(45)">45 دقيقة</button>
+      <button class="btn small secondary" onclick="setTimer(60)">60 دقيقة</button>
+      <button class="btn small secondary" onclick="setTimer(5)">استراحة 5 دقائق</button>
+    </div>
+    <div class="timer-circle">
+      <div class="timer-time" id="timerDisplay">25:00</div>
+    </div>
+    <h3 id="timerStatus">جاهز للتركيز؟</h3>
+    <div class="timer-controls">
+      <button class="btn" id="timerStart" onclick="startTimer()">ابدأ</button>
+      <button class="btn secondary" onclick="pauseTimer()">إيقاف مؤقت</button>
+      <button class="btn secondary" onclick="resetTimer()">إعادة ضبط</button>
+    </div>
+    <p class="muted small-text" id="focusSummary">وقت التركيز المسجل: 0 دقيقة</p>
+  </div>
+</section>
+
+<!-- Flashcards -->
+<section class="page" id="flashcards">
+  <div class="card">
+    <div class="section-heading">
+      <div><h2>Smart Flashcards</h2><p>اختبر ذاكرتك بطريقة تفاعلية.</p></div>
+      <span class="tag" id="flashCount">1 / 3</span>
+    </div>
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      ما عاصمة جمهورية مصر العربية؟
+    </div>
+    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+      <button class="btn secondary" onclick="previousCard()">السابق</button>
+      <button class="btn" onclick="flipCard()">اقلب البطاقة</button>
+      <button class="btn secondary" onclick="nextCard()">التالي</button>
+    </div>
+    <p class="muted small-text" style="text-align:center;margin-top:20px">اضغط على البطاقة لإظهار الإجابة.</p>
+  </div>
+</section>
+
+<!-- Exams -->
+<section class="page" id="exams">
+  <div class="card">
+    <div class="section-heading">
+      <div><h2>محاكي الامتحانات</h2><p>اختبر معلوماتك في اختبار قصير.</p></div>
+      <span class="tag">اختبار تجريبي</span>
+    </div>
+    <div id="examArea"></div>
+  </div>
+</section>
+
+<!-- Library -->
+<section class="page" id="library">
+  <div class="card">
+    <div class="section-heading"><div><h2>مكتبة Aster</h2><p>مساحة لتنظيم ملفاتك الدراسية.</p></div><span>📚</span></div>
+    <input class="input" id="libraryInput" placeholder="اسم الملف أو رابط المراجعة">
+    <button class="btn" onclick="addLibraryItem()">إضافة للمكتبة</button>
+    <div id="libraryList" style="margin-top:20px"></div>
+    <p class="footer-note">هذه النسخة تحفظ أسماء العناصر والروابط فقط داخل المتصفح. رفع الملفات وتخزينها سحابياً يحتاج Backend.</p>
+  </div>
+</section>
+
+<!-- Galaxy -->
+<section class="page" id="galaxy">
+  <div class="hero">
+    <div><h2>🌌 Knowledge Galaxy</h2><p>اكتشف عوالم المعرفة وافتح مناطق جديدة مع تقدمك.</p></div>
+    <div class="hero-art">🪐</div>
+  </div>
+  <div class="grid feature-grid" id="worldsGrid"></div>
+</section>
+
+<!-- Companion -->
+<section class="page" id="companion">
+  <div class="card" style="text-align:center">
+    <span class="tag">ASTER COMPANION</span>
+    <div class="bot" id="companionBot">🤖</div>
+    <h2 id="companionName">رفيق المعرفة</h2>
+    <p class="muted" id="companionText">أنا هنا لأشجعك على الاستمرار!</p>
+    <h3 id="companionLevel">المستوى 1</h3>
+    <div class="progress"><div id="companionProgress"></div></div>
+    <p class="muted small-text">كلما تعلمت أكثر، تطور رفيقك معك.</p>
+    <button class="btn" onclick="companionGreeting()">تحدث مع رفيقي</button>
+  </div>
+</section>
+
+<!-- Challenges -->
+<section class="page" id="challenges">
+  <div class="section-heading"><div><h2>⚔️ Boss Challenges</h2><p>تحديات فردية لرفع مستواك.</p></div></div>
+  <div class="grid feature-grid">
+    <div class="card feature-card"><div class="emoji">🧠</div><h3>تحدي الذاكرة</h3><p>راجع 10 بطاقات تعليمية.</p><button class="btn small" onclick="challengeComplete('تحدي الذاكرة',30)">ابدأ التحدي</button></div>
+    <div class="card feature-card"><div class="emoji">⏱️</div><h3>محارب التركيز</h3><p>أكمل جلسة تركيز مدتها 25 دقيقة.</p><button class="btn small" onclick="showPage('focus')">ابدأ التحدي</button></div>
+    <div class="card feature-card"><div class="emoji">📖</div><h3>تحدي الإنجاز</h3><p>أكمل 3 مهام دراسية.</p><button class="btn small" onclick="challengeComplete('تحدي الإنجاز',50)">استلم التحدي</button></div>
+  </div>
+  <p class="footer-note">التحديات هنا نموذج أولي. التحقق من إنجازها تلقائياً ومنافسة الطلاب تحتاج نظام بيانات خلفي.</p>
+</section>
+
+<!-- Guilds -->
+<section class="page" id="guilds">
+  <div class="hero"><div><h2>♧ Guilds</h2><p>كوّن فريقك، تعاون مع زملائك، وحققوا أهدافكم معاً.</p></div><div class="hero-art">🛡️</div></div>
+  <div class="grid feature-grid">
+    <div class="card feature-card"><div class="emoji">🛡️</div><h3>فرقة المستكشفين</h3><p>فريق يكتشف عوالم المعرفة.</p></div>
+    <div class="card feature-card"><div class="emoji">⚡</div><h3>فرقة العباقرة</h3><p>تحديات ومسابقات علمية.</p></div>
+    <div class="card feature-card"><div class="emoji">🚀</div><h3>فرقة المستقبل</h3><p>هدفنا التعلم كل يوم.</p></div>
+  </div>
+  <p class="footer-note">الفرق المعروضة نماذج تصميمية. إنشاء فرق حقيقية ودعوة الأصدقاء والدردشة تتطلب Backend.</p>
+</section>
+
+<!-- Classroom -->
+<section class="page" id="classroom">
+  <div class="card" style="text-align:center;padding:40px 20px">
+    <div style="font-size:75px">🔮</div>
+    <h2>Hologram Classroom</h2>
+    <p class="muted">مساحة تعليمية تفاعلية لمشاهدة الدروس واستكشاف المفاهيم.</p>
+    <div class="hero" style="justify-content:center">
+      <div><h2>قريباً في عالم Aster</h2><p>سيتم تطوير تجربة تعليمية مرئية تفاعلية ثلاثية الأبعاد.</p></div>
+    </div>
+    <p class="footer-note">هذا القسم واجهة تمهيدية، وليس عرض هولوجرام حقيقياً في الوقت الحالي.</p>
+  </div>
+</section>
+
+<!-- Museum -->
+<section class="page" id="museum">
+  <div class="card">
+    <div class="section-heading"><div><h2>🏆 متحف الإنجازات</h2><p>كل إنجاز هو خطوة في رحلتك.</p></div></div>
+    <div id="achievementsList"></div>
+  </div>
+</section>
+
+<!-- Learning DNA -->
+<section class="page" id="dna">
+  <div class="card">
+    <div class="section-heading"><div><h2>🧬 Learning DNA</h2><p>نظرة أولية على تقدمك الدراسي.</p></div></div>
+    <div id="skillStats"></div>
+    <p class="footer-note">البيانات الحالية مبنية على نشاطك داخل هذه النسخة المحلية، وليست تقييماً علمياً أو ذكاءً اصطناعياً لمستواك.</p>
+  </div>
+</section>
+
+<!-- Events -->
+<section class="page" id="events">
+  <div class="hero"><div><h2>🌍 World Events</h2><p>كل أسبوع مغامرة جديدة وفرصة للتعلم.</p></div><div class="hero-art">🌎</div></div>
+  <div class="grid feature-grid">
+    <div class="card feature-card"><div class="emoji">📚</div><h3>أسبوع القراءة</h3><p>اكتشف موضوعاً جديداً كل يوم.</p></div>
+    <div class="card feature-card"><div class="emoji">🧩</div><h3>أسبوع الألغاز</h3><p>درّب عقلك وحل التحديات.</p></div>
+    <div class="card feature-card"><div class="emoji">🔬</div><h3>أسبوع العلوم</h3><p>تعلم واكتشف أفكاراً جديدة.</p></div>
+  </div>
+  <p class="footer-note">الأحداث هنا أمثلة تجريبية وليست فعاليات مباشرة متزامنة بين المستخدمين.</p>
+</section>
